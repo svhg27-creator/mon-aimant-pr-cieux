@@ -102,19 +102,24 @@ async function drawSide(
       ctx.textAlign = ts.align as CanvasTextAlign;
       ctx.textBaseline = "middle";
 
-      const words = ts.content.split(" ");
       const lines: string[] = [];
-      let current = "";
-      for (const word of words) {
-        const test = current ? `${current} ${word}` : word;
-        if (ctx.measureText(test).width > maxW) {
-          if (current) lines.push(current);
-          current = word;
-        } else {
-          current = test;
+      for (const paragraph of ts.content.split("\n")) {
+        if (!paragraph.trim()) {
+          lines.push("");
+          continue;
         }
+        let current = "";
+        for (const word of paragraph.split(" ")) {
+          const test = current ? `${current} ${word}` : word;
+          if (ctx.measureText(test).width > maxW) {
+            if (current) lines.push(current);
+            current = word;
+          } else {
+            current = test;
+          }
+        }
+        if (current) lines.push(current);
       }
-      if (current) lines.push(current);
 
       const lineH = ts.fontSize * ts.lineHeight * (EXPORT_PX / 320);
       const totalH = lines.length * lineH;
