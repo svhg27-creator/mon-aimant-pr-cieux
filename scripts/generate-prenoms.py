@@ -23,6 +23,7 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "src", "data")
 # Format : {"Prénom": {"fete_label": "le JJ Mois", "sexe": "Fille"|"Garçon"|"Mixte"}}
 OVERRIDES = {
     "Fabio": {"fete_label": "le 20 Janvier"},
+    "Enéa": {"fete_label": "le 12 Mai"},
 }
 
 

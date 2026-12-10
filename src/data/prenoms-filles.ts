@@ -2497,7 +2497,7 @@ export const PRENOMS_FILLES: PrenomFille[] = [
   },
   {
     "prenom": "Enéa",
-    "fete_label": null,
+    "fete_label": "le 12 Mai",
     "sexe": "Fille"
   },
   {
