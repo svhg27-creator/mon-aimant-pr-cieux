@@ -1,6 +1,7 @@
 import { useHommageStore } from "@/stores/hommageStore";
 import { LivePreview } from "./LivePreview";
 import { PhotoUploader } from "./PhotoUploader";
+import { BackgroundSelector } from "./BackgroundSelector";
 import { BackEditor } from "./BackEditor";
 import { ExportManager } from "./ExportManager";
 import { cn } from "@/lib/utils";
@@ -62,11 +63,20 @@ export function MagnetHommageConfigurator() {
             <PhotoUploader />
           </section>
 
-          {/* Section 2 - Texte verso */}
+          {/* Section 2 - Fond */}
+          <section className="space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-border">
+              <span className="h-4 w-4 text-primary text-xs font-bold">BG</span>
+              <h2 className="font-display text-lg">2. Fond du recto</h2>
+            </div>
+            <BackgroundSelector />
+          </section>
+
+          {/* Section 3 - Texte verso */}
           <section className="space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-border">
               <Type className="h-4 w-4 text-primary" strokeWidth={1.5} />
-              <h2 className="font-display text-lg">2. Texte (verso)</h2>
+              <h2 className="font-display text-lg">3. Texte (verso)</h2>
             </div>
             <BackEditor />
           </section>

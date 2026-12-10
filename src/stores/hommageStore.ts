@@ -38,17 +38,14 @@ export const FONTS = [
 
 export const BACKGROUNDS: (string | null)[] = [
   null,
-  ...Array.from({ length: 20 }, (_, i) => `/assets/backgrounds/background-${String(i + 1).padStart(2, "0")}.png`),
-  "/assets/backgrounds/background-21.jpg",
-  "/assets/backgrounds/background-22.jpg",
-  "/assets/backgrounds/background-23.jpg",
-  "/assets/backgrounds/background-24.jpg",
+  ...Array.from({ length: 14 }, (_, i) => `/assets/hommage-fonds/fond-${String(i + 1).padStart(2, "0")}.png`),
 ];
 
 interface HommageState {
   activeTab: TabSide;
   photo: PhotoState;
   background: string | null;
+  backgroundOpacity: number;
   textStyle: TextStyle;
   isDragging: boolean;
 
@@ -61,6 +58,7 @@ interface HommageState {
   setPhotoRotation: (rotation: number) => void;
   recenterPhoto: () => void;
   setBackground: (bg: string | null) => void;
+  setBackgroundOpacity: (opacity: number) => void;
   setTextContent: (content: string) => void;
   setTextStyle: (partial: Partial<TextStyle>) => void;
   setIsDragging: (v: boolean) => void;
@@ -70,6 +68,7 @@ export const useHommageStore = create<HommageState>((set) => ({
   activeTab: "recto",
   photo: { url: null, file: null, x: 0, y: 0, scale: 1, rotation: 0 },
   background: null,
+  backgroundOpacity: 1,
   textStyle: {
     content: "",
     fontFamily: "Georgia",
@@ -94,6 +93,8 @@ export const useHommageStore = create<HommageState>((set) => ({
   setPhotoRotation: (rotation) => set((s) => ({ photo: { ...s.photo, rotation } })),
   recenterPhoto: () => set((s) => ({ photo: { ...s.photo, x: 0, y: 0, scale: 1, rotation: 0 } })),
   setBackground: (background) => set({ background }),
+  setBackgroundOpacity: (backgroundOpacity) =>
+    set({ backgroundOpacity: Math.max(0.05, Math.min(1, backgroundOpacity)) }),
   setTextContent: (content) =>
     set((s) => ({ textStyle: { ...s.textStyle, content: content.slice(0, 300) } })),
   setTextStyle: (partial) => set((s) => ({ textStyle: { ...s.textStyle, ...partial } })),

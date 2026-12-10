@@ -10,7 +10,7 @@ const SAFE_RATIO = (MM - 2 * SAFE_MM) / MM; // safe zone as fraction of diameter
 
 export function LivePreview({ id = "live-preview-canvas" }: { id?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { activeTab, photo, background, textStyle } = useHommageStore();
+  const { activeTab, photo, background, backgroundOpacity, textStyle } = useHommageStore();
 
   const [isDragging, setIsDragging] = useState(false);
   const [lastPos, setLastPos] = useState({ x: 0, y: 0 });
@@ -47,7 +47,11 @@ export function LivePreview({ id = "live-preview-canvas" }: { id?: string }) {
           ctx.beginPath();
           ctx.arc(cx, cy, r, 0, Math.PI * 2);
           ctx.clip();
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.globalAlpha = backgroundOpacity;
           ctx.drawImage(bgImg, 0, 0, size, size);
+          ctx.globalAlpha = 1;
           drawPhoto(ctx, cx, cy, r, safeR, size);
           drawOverlay(ctx, cx, cy, r, safeR, size);
         };
@@ -67,7 +71,7 @@ export function LivePreview({ id = "live-preview-canvas" }: { id?: string }) {
       drawOverlay(ctx, cx, cy, r, safeR, size);
     }
     ctx.restore();
-  }, [activeTab, photo, background, textStyle]);
+  }, [activeTab, photo, background, backgroundOpacity, textStyle]);
 
   function drawPhoto(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, safeR: number, size: number) {
     if (!photo.url) return;

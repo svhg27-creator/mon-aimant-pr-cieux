@@ -26,7 +26,7 @@ async function drawSide(
   side: "recto" | "verso",
   state: ReturnType<typeof useHommageStore.getState>,
 ) {
-  const { photo, background, textStyle } = state;
+  const { photo, background, backgroundOpacity, textStyle } = state;
 
   ctx.save();
   ctx.beginPath();
@@ -39,7 +39,11 @@ async function drawSide(
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = () => {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.globalAlpha = backgroundOpacity;
           ctx.drawImage(img, 0, 0, size, size);
+          ctx.globalAlpha = 1;
           resolve();
         };
         img.onerror = () => resolve();
