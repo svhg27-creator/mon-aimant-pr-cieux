@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PersonnalisationRouteImport } from './routes/personnalisation'
 import { Route as NotreHistoireRouteImport } from './routes/notre-histoire'
+import { Route as LivraisonRouteImport } from './routes/livraison'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as CgvRouteImport } from './routes/cgv'
@@ -60,6 +61,11 @@ const PersonnalisationRoute = PersonnalisationRouteImport.update({
 const NotreHistoireRoute = NotreHistoireRouteImport.update({
   id: '/notre-histoire',
   path: '/notre-histoire',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LivraisonRoute = LivraisonRouteImport.update({
+  id: '/livraison',
+  path: '/livraison',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -282,6 +288,7 @@ export interface FileRoutesByFullPath {
   '/cgv': typeof CgvRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
+  '/livraison': typeof LivraisonRoute
   '/notre-histoire': typeof NotreHistoireRoute
   '/personnalisation': typeof PersonnalisationRoute
   '/account/addresses': typeof AccountAddressesRoute
@@ -325,6 +332,7 @@ export interface FileRoutesByTo {
   '/cgv': typeof CgvRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
+  '/livraison': typeof LivraisonRoute
   '/notre-histoire': typeof NotreHistoireRoute
   '/personnalisation': typeof PersonnalisationRoute
   '/account/addresses': typeof AccountAddressesRoute
@@ -370,6 +378,7 @@ export interface FileRoutesById {
   '/cgv': typeof CgvRoute
   '/collections': typeof CollectionsRoute
   '/contact': typeof ContactRoute
+  '/livraison': typeof LivraisonRoute
   '/notre-histoire': typeof NotreHistoireRoute
   '/personnalisation': typeof PersonnalisationRoute
   '/account/addresses': typeof AccountAddressesRoute
@@ -416,6 +425,7 @@ export interface FileRouteTypes {
     | '/cgv'
     | '/collections'
     | '/contact'
+    | '/livraison'
     | '/notre-histoire'
     | '/personnalisation'
     | '/account/addresses'
@@ -459,6 +469,7 @@ export interface FileRouteTypes {
     | '/cgv'
     | '/collections'
     | '/contact'
+    | '/livraison'
     | '/notre-histoire'
     | '/personnalisation'
     | '/account/addresses'
@@ -503,6 +514,7 @@ export interface FileRouteTypes {
     | '/cgv'
     | '/collections'
     | '/contact'
+    | '/livraison'
     | '/notre-histoire'
     | '/personnalisation'
     | '/account/addresses'
@@ -548,6 +560,7 @@ export interface RootRouteChildren {
   CgvRoute: typeof CgvRoute
   CollectionsRoute: typeof CollectionsRoute
   ContactRoute: typeof ContactRoute
+  LivraisonRoute: typeof LivraisonRoute
   NotreHistoireRoute: typeof NotreHistoireRoute
   PersonnalisationRoute: typeof PersonnalisationRoute
   AdminPhotosRoute: typeof AdminPhotosRoute
@@ -580,6 +593,13 @@ declare module '@tanstack/react-router' {
       path: '/notre-histoire'
       fullPath: '/notre-histoire'
       preLoaderRoute: typeof NotreHistoireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/livraison': {
+      id: '/livraison'
+      path: '/livraison'
+      fullPath: '/livraison'
+      preLoaderRoute: typeof LivraisonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -941,6 +961,7 @@ const rootRouteChildren: RootRouteChildren = {
   CgvRoute: CgvRoute,
   CollectionsRoute: CollectionsRoute,
   ContactRoute: ContactRoute,
+  LivraisonRoute: LivraisonRoute,
   NotreHistoireRoute: NotreHistoireRoute,
   PersonnalisationRoute: PersonnalisationRoute,
   AdminPhotosRoute: AdminPhotosRoute,

@@ -2496,6 +2496,11 @@ export const PRENOMS_FILLES: PrenomFille[] = [
     "sexe": "Mixte"
   },
   {
+    "prenom": "Enéa",
+    "fete_label": null,
+    "sexe": "Fille"
+  },
+  {
     "prenom": "Enola",
     "fete_label": "le 14 Octobre",
     "sexe": "Fille"
