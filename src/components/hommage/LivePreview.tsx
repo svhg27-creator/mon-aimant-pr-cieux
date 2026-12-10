@@ -10,7 +10,7 @@ const SAFE_RATIO = (MM - 2 * SAFE_MM) / MM; // safe zone as fraction of diameter
 
 export function LivePreview({ id = "live-preview-canvas" }: { id?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { activeTab, photo, background, backgroundOpacity, textStyle } = useHommageStore();
+  const { activeTab, photo, background, backgroundOpacity, photoOpacity, textStyle } = useHommageStore();
 
   const [isDragging, setIsDragging] = useState(false);
   const [lastPos, setLastPos] = useState({ x: 0, y: 0 });
@@ -71,7 +71,7 @@ export function LivePreview({ id = "live-preview-canvas" }: { id?: string }) {
       drawOverlay(ctx, cx, cy, r, safeR, size);
     }
     ctx.restore();
-  }, [activeTab, photo, background, backgroundOpacity, textStyle]);
+  }, [activeTab, photo, background, backgroundOpacity, photoOpacity, textStyle]);
 
   function drawPhoto(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, safeR: number, size: number) {
     if (!photo.url) return;
@@ -80,19 +80,29 @@ export function LivePreview({ id = "live-preview-canvas" }: { id?: string }) {
     img.onload = () => {
       ctx.save();
       ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.arc(cx, cy, safeR, 0, Math.PI * 2);
       ctx.clip();
 
       const scale = photo.scale;
       const w = img.naturalWidth;
       const h = img.naturalHeight;
-      const fit = Math.max(size / w, size / h) * scale;
+      const diameter = safeR * 2;
+      const fit = Math.max(diameter / w, diameter / h) * scale;
       const dw = w * fit;
       const dh = h * fit;
 
       ctx.translate(cx + photo.x, cy + photo.y);
       ctx.rotate((photo.rotation * Math.PI) / 180);
+      ctx.globalAlpha = photoOpacity;
       ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.9)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, safeR - 1.5, 0, Math.PI * 2);
+      ctx.stroke();
       ctx.restore();
     };
     img.src = photo.url;

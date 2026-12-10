@@ -26,7 +26,7 @@ async function drawSide(
   side: "recto" | "verso",
   state: ReturnType<typeof useHommageStore.getState>,
 ) {
-  const { photo, background, backgroundOpacity, textStyle } = state;
+  const { photo, background, backgroundOpacity, photoOpacity, textStyle } = state;
 
   ctx.save();
   ctx.beginPath();
@@ -59,14 +59,28 @@ async function drawSide(
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = () => {
+          const ratio = size / 320; // offsets calculés sur le canvas d'aperçu 320px
           const s = photo.scale;
-          const fit = Math.max(size / img.naturalWidth, size / img.naturalHeight) * s;
+          const diameter = safeR * 2;
+          const fit = Math.max(diameter / img.naturalWidth, diameter / img.naturalHeight) * s;
           const dw = img.naturalWidth * fit;
           const dh = img.naturalHeight * fit;
           ctx.save();
-          ctx.translate(cx + photo.x, cy + photo.y);
+          ctx.beginPath();
+          ctx.arc(cx, cy, safeR, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.translate(cx + photo.x * ratio, cy + photo.y * ratio);
           ctx.rotate((photo.rotation * Math.PI) / 180);
+          ctx.globalAlpha = photoOpacity;
           ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+          ctx.restore();
+
+          ctx.save();
+          ctx.strokeStyle = "rgba(255,255,255,0.9)";
+          ctx.lineWidth = Math.max(2, Math.round(3 * ratio));
+          ctx.beginPath();
+          ctx.arc(cx, cy, safeR - ctx.lineWidth / 2, 0, Math.PI * 2);
+          ctx.stroke();
           ctx.restore();
           resolve();
         };

@@ -16,7 +16,7 @@ const ACCEPTED = {
 };
 
 export function PhotoUploader() {
-  const { photo, setPhoto, clearPhoto, setPhotoScale, setPhotoRotation, recenterPhoto } = useHommageStore();
+  const { photo, setPhoto, clearPhoto, setPhotoScale, setPhotoRotation, photoOpacity, setPhotoOpacity, recenterPhoto } = useHommageStore();
 
   const onDrop = useCallback((files: File[]) => {
     const file = files[0];
@@ -93,6 +93,20 @@ export function PhotoUploader() {
               max={180}
               step={1}
               onValueChange={([v]) => setPhotoRotation(v)}
+            />
+          </div>
+
+          <div className="space-y-1">
+            <div className="flex justify-between text-xs text-muted-foreground">
+              <span>Transparence</span>
+              <span>{Math.round((1 - photoOpacity) * 100)}%</span>
+            </div>
+            <Slider
+              value={[1 - photoOpacity]}
+              min={0}
+              max={0.95}
+              step={0.05}
+              onValueChange={([v]) => setPhotoOpacity(1 - v)}
             />
           </div>
 

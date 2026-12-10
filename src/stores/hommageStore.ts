@@ -46,6 +46,7 @@ interface HommageState {
   photo: PhotoState;
   background: string | null;
   backgroundOpacity: number;
+  photoOpacity: number;
   textStyle: TextStyle;
   isDragging: boolean;
 
@@ -59,6 +60,7 @@ interface HommageState {
   recenterPhoto: () => void;
   setBackground: (bg: string | null) => void;
   setBackgroundOpacity: (opacity: number) => void;
+  setPhotoOpacity: (opacity: number) => void;
   setTextContent: (content: string) => void;
   setTextStyle: (partial: Partial<TextStyle>) => void;
   setIsDragging: (v: boolean) => void;
@@ -69,6 +71,7 @@ export const useHommageStore = create<HommageState>((set) => ({
   photo: { url: null, file: null, x: 0, y: 0, scale: 1, rotation: 0 },
   background: null,
   backgroundOpacity: 1,
+  photoOpacity: 1,
   textStyle: {
     content: "",
     fontFamily: "Georgia",
@@ -95,6 +98,8 @@ export const useHommageStore = create<HommageState>((set) => ({
   setBackground: (background) => set({ background }),
   setBackgroundOpacity: (backgroundOpacity) =>
     set({ backgroundOpacity: Math.max(0.05, Math.min(1, backgroundOpacity)) }),
+  setPhotoOpacity: (photoOpacity) =>
+    set({ photoOpacity: Math.max(0.05, Math.min(1, photoOpacity)) }),
   setTextContent: (content) =>
     set((s) => ({ textStyle: { ...s.textStyle, content: content.slice(0, 300) } })),
   setTextStyle: (partial) => set((s) => ({ textStyle: { ...s.textStyle, ...partial } })),
