@@ -32,12 +32,6 @@ export function PhotoUploader() {
 
       const img = new Image();
       img.onload = () => {
-        const minDim = Math.min(img.naturalWidth, img.naturalHeight);
-        if (minDim < 600) {
-          setResolutionWarning(
-            "La résolution de l'image est faible. Le rendu final pourrait être flou.",
-          );
-        }
         URL.revokeObjectURL(img.src);
         setUploading(false);
       };
